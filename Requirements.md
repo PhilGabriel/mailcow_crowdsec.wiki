@@ -1,5 +1,8 @@
 # Requirements
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 ## System requirements
 
 | Requirement | Details |

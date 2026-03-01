@@ -1,5 +1,8 @@
 # Updating
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 ## Update hub components
 
 CrowdSec parsers, scenarios, and collections are updated regularly by the community:

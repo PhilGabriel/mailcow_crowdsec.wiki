@@ -1,5 +1,8 @@
 # Whitelist Setup
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 Whitelisting prevents trusted IPs from being banned. This is important for:
 
 - Your own public IP (SSH, admin access)

@@ -1,5 +1,8 @@
 # CrowdSec for Mailcow
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 Welcome to the **CrowdSec for Mailcow** wiki — a drop-in replacement for Mailcow's built-in fail2ban.
 
 ---

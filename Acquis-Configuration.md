@@ -1,5 +1,8 @@
 # Acquis Configuration
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 The `acquis.yaml` file tells CrowdSec which log sources to monitor. It's mounted into the container as `/etc/crowdsec/acquis.yaml`.
 
 ## Default configuration

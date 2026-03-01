@@ -1,5 +1,8 @@
 # Installation
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 For the full step-by-step installation guide, see [INSTALL.md](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/INSTALL.md) in the repository.
 
 ## Summary

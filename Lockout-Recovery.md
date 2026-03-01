@@ -1,5 +1,8 @@
 # Lockout Recovery
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 If you accidentally banned your own IP and can no longer reach the server.
 
 ## Via KVM/Console access

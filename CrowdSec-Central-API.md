@@ -1,5 +1,8 @@
 # CrowdSec Central API
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 Enrolling with the CrowdSec Central API gives you access to a web dashboard at [app.crowdsec.net](https://app.crowdsec.net).
 
 ## What you get

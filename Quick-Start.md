@@ -1,5 +1,8 @@
 # Quick Start
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 For experienced users who know CrowdSec and Docker.
 
 ```bash

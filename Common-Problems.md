@@ -1,5 +1,8 @@
 # Common Problems
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 For the full troubleshooting guide, see [TROUBLESHOOTING.md](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/TROUBLESHOOTING.md) in the repository.
 
 ## Quick reference

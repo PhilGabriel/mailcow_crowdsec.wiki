@@ -1,5 +1,8 @@
 # nftables vs iptables
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 The CrowdSec firewall bouncer supports both **iptables** and **nftables**. You need to install the correct package for your system.
 
 ## Check your system

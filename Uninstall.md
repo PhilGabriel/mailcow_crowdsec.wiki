@@ -1,5 +1,8 @@
 # Uninstall
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 To completely remove CrowdSec and return to Mailcow's built-in fail2ban.
 
 ## Step 1 — Stop and remove the firewall bouncer

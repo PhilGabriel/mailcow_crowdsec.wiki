@@ -1,5 +1,8 @@
 # Helper Script
 
+> ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+
+
 `crowdsec.sh` provides shortcuts for common CrowdSec operations.
 
 ## Usage
