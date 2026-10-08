@@ -1,35 +1,45 @@
 # CrowdSec for Mailcow
 
 > ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+>
+> Wiki state: **v0.2.0-alpha** · CrowdSec v1.8.1 · [Changelog](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CHANGELOG.md)
 
+CrowdSec protection for Mailcow. It runs **alongside** Mailcow's built-in ban engine (netfilter-mailcow) and needs no changes to Mailcow itself.
 
-Welcome to the **CrowdSec for Mailcow** wiki — a drop-in replacement for Mailcow's built-in fail2ban.
+CrowdSec reads the Mailcow logs through a read-only Docker socket proxy, detects attacks and adds the community blocklist. A firewall bouncer on the host drops banned IPs in iptables or nftables, including the `DOCKER-USER` chain that Mailcow's published ports pass through.
 
 ---
 
-## 📖 Pages
+## Pages
 
 ### Getting Started
-- [[Installation]] — Full step-by-step setup guide
-- [[Quick Start]] — TL;DR for experienced users
-- [[Requirements]] — What you need before installing
+- [[Requirements]]: what you need before installing
+- [[Installation]]: step-by-step summary
+- [[Quick Start]]: all commands in one block
 
 ### Configuration
-- [[Acquis Configuration]] — Log sources and container names
-- [[Whitelist Setup]] — Protect your IPs from being banned
-- [[CrowdSec Central API]] — Optional web dashboard enrollment
-- [[nftables vs iptables]] — Choosing the right firewall backend
+- [[Acquis Configuration]]: log sources, container names, netfilter-mailcow feed
+- [[Whitelist Setup]]: protect your own IPs
+- [[CrowdSec Central API]]: optional web dashboard
+- [[nftables vs iptables]]: choose the bouncer package
 
 ### Operations
-- [[Helper Script]] — `crowdsec.sh` command reference
-- [[Updating]] — Keep CrowdSec and hub components current
-- [[Backup and Restore]] — Protect your CrowdSec data
-- [[Uninstall]] — Remove CrowdSec and return to fail2ban
+- [[Helper Script]]: `crowdsec.sh` command reference
+- [[Updating]]: image, hub and bouncer updates, upgrade from 0.1.0-alpha
+- [[Backup and Restore]]: save the CrowdSec volumes
+- [[Uninstall]]: remove everything
 
 ### Troubleshooting
-- [[Common Problems]] — Frequently encountered issues and fixes
-- [[Lockout Recovery]] — What to do if you ban yourself
+- [[Common Problems]]: symptoms and fixes
+- [[Lockout Recovery]]: you banned yourself
 
 ### Background
-- [[Architecture]] — How CrowdSec works with Mailcow
-- [[fail2ban vs CrowdSec]] — Why switch?
+- [[Architecture]]: components, socket proxy, log flow
+- [[fail2ban vs CrowdSec]]: how CrowdSec relates to netfilter-mailcow
+- [[Disclaimer]]
+
+### Project
+- [Contributing](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CONTRIBUTING.md): checks and rules for pull requests
+- [Security policy](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/SECURITY.md): report vulnerabilities privately
+- [Code of conduct](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CODE_OF_CONDUCT.md)
+- [Accessibility](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/ACCESSIBILITY.md)

@@ -1,48 +1,38 @@
 # Helper Script
 
 > ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+>
+> Wiki state: **v0.2.0-alpha** · CrowdSec v1.8.1 · [Changelog](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CHANGELOG.md)
 
-
-`crowdsec.sh` provides shortcuts for common CrowdSec operations.
-
-## Usage
-
-```bash
-./crowdsec.sh <command>
-```
+`crowdsec.sh` wraps common CrowdSec operations. It works from any directory and stops with an error if `crowdsec-mailcow` is not running.
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `status` | Full overview: container, bouncer, bans, metrics |
-| `bans` | List all active bans |
-| `alerts` | Show last 20 alerts |
-| `metrics` | Full CrowdSec metrics output |
-| `unban <IP>` | Remove a ban for a specific IP |
-| `whitelist` | Show custom whitelist files and their contents |
-| `update` | Update CrowdSec hub (parsers, scenarios, collections) |
-| `logs` | Follow CrowdSec container logs in real time (Ctrl+C to stop) |
-| `health` | Check LAPI, CAPI, bouncer service, and iptables rules |
+| `status` | Container, bouncer service, bouncer registration, local bans, acquisition metrics |
+| `bans` | Local bans only |
+| `bans --all` | Local bans plus the community blocklist |
+| `alerts` | Last 20 alerts |
+| `metrics` | Full `cscli metrics` output |
+| `unban <IP>` | Remove the bans for one IP |
+| `whitelist` | Show whitelist files and their contents |
+| `update` | `cscli hub update` and `hub upgrade` |
+| `logs` | Follow the CrowdSec log (Ctrl+C stops) |
+| `health` | LAPI, CAPI, bouncer registration, bouncer service, firewall rules incl. `DOCKER-USER` |
+| `setup-bouncer` | Register the host bouncer, write `api_url`, `api_key` and `DOCKER-USER`, restart it |
 
 ## Examples
 
 ```bash
-# Check if everything is running
-./crowdsec.sh health
-
-# Someone locked out? Unban them
-./crowdsec.sh unban 203.0.113.42
-
-# Update detection rules
-./crowdsec.sh update
-
-# Watch logs for debugging
-./crowdsec.sh logs
+sudo ./crowdsec.sh health          # everything working?
+./crowdsec.sh unban 203.0.113.42   # someone locked out
+./crowdsec.sh bans --all | head    # community blocklist loaded?
+sudo ./crowdsec.sh setup-bouncer   # new key, e.g. after reinstalling the bouncer
 ```
 
-## Requirements
+## Notes
 
-- Must be run from the repo directory (uses `docker compose`)
-- Requires `docker` and `systemctl` to be available
-- Run as root or with sudo
+- `setup-bouncer` needs root and an installed bouncer package. Each run replaces the API key, because CrowdSec cannot show an existing key again. The old config stays as `crowdsec-firewall-bouncer.yaml.bak`.
+- `health` reads iptables and nftables. Without root it reports missing rules even if they exist.
+- The script needs `docker`, `systemctl` and `curl`.

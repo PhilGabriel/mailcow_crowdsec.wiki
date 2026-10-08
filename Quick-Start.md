@@ -1,29 +1,32 @@
 # Quick Start
 
 > ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+>
+> Wiki state: **v0.2.0-alpha** · CrowdSec v1.8.1 · [Changelog](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CHANGELOG.md)
 
-
-For experienced users who know CrowdSec and Docker.
+For readers who know CrowdSec and Docker. Check [[Requirements]] first.
 
 ```bash
 # Clone
 git clone https://github.com/PhilGabriel/mailcow_crowdsec.git
 cd mailcow_crowdsec && cp .env.example .env
 
-# Disable Mailcow fail2ban
-sed -i 's/SKIP_FAIL2BAN=.*/SKIP_FAIL2BAN=y/' /opt/mailcow-dockerized/mailcow.conf
-cd /opt/mailcow-dockerized && docker compose up -d && cd -
+# SSH log source needs this file
+ls -l /var/log/auth.log || apt install -y rsyslog
 
-# Start CrowdSec
+# Start CrowdSec + socket proxy
 docker compose up -d
 
-# Install + configure bouncer
-apt install -y crowdsec-firewall-bouncer-iptables
-API_KEY=$(docker exec crowdsec-mailcow cscli bouncers add firewall-bouncer -o raw)
-sed -i "s|^api_key:.*|api_key: ${API_KEY}|" /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml
-sed -i "s|^api_url:.*|api_url: http://127.0.0.1:8082/|" /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml
-systemctl enable --now crowdsec-firewall-bouncer
+# Install the bouncer from the CrowdSec repository
+curl -s https://install.crowdsec.net | sh
+apt install -y crowdsec-firewall-bouncer-iptables   # or -nftables
+
+# Register, configure (incl. DOCKER-USER), restart
+./crowdsec.sh setup-bouncer
+systemctl enable crowdsec-firewall-bouncer
 
 # Verify
-./crowdsec.sh status
+./crowdsec.sh health
 ```
+
+Run the commands as root. Mailcow itself needs no change.

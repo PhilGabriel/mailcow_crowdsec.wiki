@@ -1,60 +1,40 @@
 # Uninstall
 
 > ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+>
+> Wiki state: **v0.2.0-alpha** · CrowdSec v1.8.1 · [Changelog](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CHANGELOG.md)
 
+Mailcow's `netfilter-mailcow` keeps running throughout. Mailcow needs no change.
 
-To completely remove CrowdSec and return to Mailcow's built-in fail2ban.
-
-## Step 1 — Stop and remove the firewall bouncer
+## 1. Remove the firewall bouncer
 
 ```bash
-systemctl stop crowdsec-firewall-bouncer
-systemctl disable crowdsec-firewall-bouncer
-apt remove crowdsec-firewall-bouncer-iptables  # or -nftables
+systemctl disable --now crowdsec-firewall-bouncer
+apt remove crowdsec-firewall-bouncer-iptables   # or -nftables
 ```
 
-## Step 2 — Stop and remove the CrowdSec container
+## 2. Remove CrowdSec and the socket proxy
 
 ```bash
 cd mailcow_crowdsec
 docker compose down
 ```
 
-## Step 3 — Remove Docker volumes
+## 3. Remove the volumes
 
-This deletes all CrowdSec data (bans, alerts, config, whitelists):
+This deletes all CrowdSec data, including whitelists:
 
 ```bash
 docker volume rm mailcow_crowdsec_crowdsec-db mailcow_crowdsec_crowdsec-config
 ```
 
-## Step 4 — Verify cleanup
+## 4. Verify
 
 ```bash
-# No CrowdSec iptables rules
-iptables -L INPUT -n | grep -i crowdsec
-# → should return nothing
-
-# No CrowdSec containers
-docker ps | grep crowdsec
-# → should return nothing
+iptables -S | grep -i crowdsec
+nft list tables | grep crowdsec
+docker ps -a | grep crowdsec
+# → all three return nothing
 ```
 
-## Step 5 — Re-enable Mailcow fail2ban
-
-```bash
-# In /opt/mailcow-dockerized/mailcow.conf:
-SKIP_FAIL2BAN=n
-
-# Apply:
-cd /opt/mailcow-dockerized
-docker compose down
-docker compose up -d
-```
-
-Verify:
-
-```bash
-docker ps | grep fail2ban
-# → should show the fail2ban container running
-```
+Optional: `apt remove rsyslog` if you installed it only for this project, and remove the CrowdSec apt repository from `/etc/apt/sources.list.d/`.

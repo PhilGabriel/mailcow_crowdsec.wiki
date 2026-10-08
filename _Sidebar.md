@@ -27,3 +27,8 @@
 - [[Architecture]]
 - [[fail2ban vs CrowdSec]]
 - [[Disclaimer]]
+
+### Project
+- [Changelog](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CONTRIBUTING.md)
+- [Security](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/SECURITY.md)

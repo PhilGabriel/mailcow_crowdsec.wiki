@@ -1,19 +1,20 @@
 # Whitelist Setup
 
 > ⚠️ **ALPHA SOFTWARE** — This project is experimental and not yet stable for general use. Test in a non-production environment first.
+>
+> Wiki state: **v0.2.0-alpha** · CrowdSec v1.8.1 · [Changelog](https://github.com/PhilGabriel/mailcow_crowdsec/blob/main/CHANGELOG.md)
 
+A whitelist stops CrowdSec from banning trusted IPs. Set it up **before** the first ban hits you. Candidates:
 
-Whitelisting prevents trusted IPs from being banned. This is important for:
-
-- Your own public IP (SSH, admin access)
-- Monitoring systems (Uptime Kuma, etc.)
-- Internal networks
-- Partner services
+- your own public IP (SSH, admin access)
+- monitoring systems
+- the reverse proxy in front of Mailcow, if any
+- partner mail servers
 
 ## Create a whitelist
 
 ```bash
-docker exec crowdsec-mailcow bash -c 'cat > /etc/crowdsec/parsers/s02-enrich/my-whitelist.yaml << EOF
+docker exec crowdsec-mailcow sh -c 'cat > /etc/crowdsec/parsers/s02-enrich/my-whitelist.yaml << EOT
 name: local/my-whitelist
 description: "Whitelist trusted IPs"
 whitelist:
@@ -25,32 +26,19 @@ whitelist:
     - "10.0.0.0/8"
     - "172.16.0.0/12"
     - "192.168.0.0/16"
-EOF'
-```
-
-Restart CrowdSec:
-
-```bash
+EOT'
 docker compose restart crowdsec
 ```
 
 ## Verify
 
 ```bash
-docker exec crowdsec-mailcow cscli metrics | grep whitelisted
-```
-
-Whitelisted IPs appear in metrics as "Lines whitelisted" but never trigger a ban.
-
-## View current whitelist
-
-```bash
 ./crowdsec.sh whitelist
+docker exec crowdsec-mailcow cscli metrics | grep -i whitelist
 ```
 
-## Important notes
+## Notes
 
-- The whitelist is stored in the `crowdsec-config` Docker volume
-- A `docker compose down -v` will **delete** the whitelist along with all CrowdSec config
-- Always [[Backup and Restore]] before destructive operations
-- Private RFC1918 ranges (10.x, 172.16.x, 192.168.x) are whitelisted by default in most CrowdSec scenarios, but adding them explicitly is safer
+- The file lives in the `crowdsec-config` volume. `docker compose down -v` deletes it, see [[Backup and Restore]].
+- The hub parser `crowdsecurity/whitelists` already skips private ranges. The explicit CIDR entries above do no harm.
+- The whitelist does not affect netfilter-mailcow. Configure its own whitelist in the Mailcow admin UI under "Fail2ban parameters".
